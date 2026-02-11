@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fixed Expense Registration Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Work Sans", "Noto Sans KR", sans-serif
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+select {
+    appearance: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCHQr7lL8HvcGZyh2pJy5eiHyiClWxz6mjNoIJpnLVgdsfVV_Gg1TK6uinWKqR0p6kuToIjML-qTzq8TVMKuKyG3-sYEJVlkNUYLhQIFI8FUl3xHxU0ogwHeYHiRT8tPmk2cXVN7UJKPRGeexkYeOf5ZljBdM_GzyvNVqviaNtB5uxknQ5EZ7iEwVlP-7vTdKTc9aXajcBa-puUxID73ZYyOM7-Wk7_rkCPXbvivYibFqgF9qykiKawEAKHmNlCCXnFHHQZ7Aqlq_Y);
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-4">
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"></div>
+<!-- Registration Modal -->
+<div class="relative z-50 w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="flex items-center justify-between p-6 border-b border-gray-100 dark:border-slate-800">
+<h2 class="text-[#111418] dark:text-white text-xl font-bold tracking-tight">고정 지출 등록</h2>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Content / Form -->
+<div class="p-6 space-y-6">
+<!-- Item Name -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-gray-200 text-sm font-semibold leading-normal">항목명</label>
+<input class="flex w-full rounded-lg text-[#111418] dark:text-white border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary h-12 px-4 text-base transition-all placeholder:text-gray-400" placeholder="예: 월세, 통신비" type="text"/>
+</div>
+<!-- Amount -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-gray-200 text-sm font-semibold leading-normal">금액</label>
+<div class="relative">
+<input class="flex w-full rounded-lg text-[#111418] dark:text-white border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary h-12 px-4 pr-12 text-base transition-all placeholder:text-gray-400" placeholder="0" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">원</span>
+</div>
+</div>
+<!-- Payment Date -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-gray-200 text-sm font-semibold leading-normal">결제일</label>
+<select class="flex w-full rounded-lg text-[#111418] dark:text-white border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary h-12 px-4 text-base transition-all">
+<option disabled="" selected="" value="">날짜 선택 (1일~말일)</option>
+<option value="1">매월 1일</option>
+<option value="5">매월 5일</option>
+<option value="10">매월 10일</option>
+<option value="15">매월 15일</option>
+<option value="20">매월 20일</option>
+<option value="25">매월 25일</option>
+<option value="31">매월 말일</option>
+</select>
+</div>
+<!-- Payment Method -->
+<div class="flex flex-col gap-3">
+<label class="text-[#111418] dark:text-gray-200 text-sm font-semibold leading-normal">결제 수단</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer group">
+<input checked="" class="hidden peer" name="payment_method" type="radio" value="card"/>
+<div class="flex items-center justify-center gap-2 h-12 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-all text-gray-600 dark:text-gray-400">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+<span class="font-medium text-sm">카드</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="payment_method" type="radio" value="cash"/>
+<div class="flex items-center justify-center gap-2 h-12 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-all text-gray-600 dark:text-gray-400">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-medium text-sm">현금</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-6 bg-gray-50 dark:bg-slate-800/50 flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 transition-all active:scale-[0.98]">
+                등록하기
+            </button>
+<p class="text-center text-xs text-gray-400 dark:text-gray-500">
+                등록된 항목은 매월 정해진 날짜에 지출로 자동 기록됩니다.
+            </p>
+</div>
+</div>
+<!-- Hidden decorative elements for visual background context -->
+<div class="fixed top-10 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+<div class="fixed bottom-10 right-10 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl -z-10"></div>
+</body></html>

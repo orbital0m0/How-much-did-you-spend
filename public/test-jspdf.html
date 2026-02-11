@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>jsPDF Korean Test</title></head>
+<body>
+<h1>jsPDF Korean Font Test</h1>
+<button onclick="generatePDF()">Generate PDF</button>
+<div id="log"></div>
+<script src="/test-font-data.js"></script>
+<script src="/jspdf.umd.js"></script>
+<script>
+function generatePDF() {
+  var log = document.getElementById("log");
+  try {
+    log.innerHTML += "<p>base64 len: " + fontBase64.length + "</p>";
+    log.innerHTML += "<p>jspdf: " + typeof jspdf + "</p>";
+    var doc = new jspdf.jsPDF();
+    doc.addFileToVFS("NanumGothic.ttf", fontBase64);
+    log.innerHTML += "<p>VFS OK</p>";
+    doc.addFont("NanumGothic.ttf", "NanumGothic", "normal");
+    log.innerHTML += "<p>addFont OK</p>";
+    doc.setFont("NanumGothic", "normal");
+    log.innerHTML += "<p>setFont OK</p>";
+    doc.setFontSize(18);
+    doc.text("가계부 리포트", 14, 22);
+    log.innerHTML += "<p>text OK</p>";
+    doc.save("test-korean.pdf");
+    log.innerHTML += "<p>DONE - check PDF</p>";
+  } catch(e) {
+    log.innerHTML += "<p style=color:red>ERROR: " + e.message + "</p>";
+    log.innerHTML += "<pre>" + e.stack + "</pre>";
+  }
+}
+</script>
+</body>
+</html>

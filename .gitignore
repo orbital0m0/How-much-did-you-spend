@@ -1,0 +1,10 @@
+node_modules
+dist
+.vite
+*.local
+
+# Tool configs
+.agents/
+.bkit/
+.claude/
+.cursor/

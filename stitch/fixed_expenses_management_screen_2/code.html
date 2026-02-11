@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>고정 지출 관리 - 얼마썼니</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-blue": "#3b82f6",
+                        "primary-red": "#ef4444",
+                        "bg-dark-main": "#0f172a",
+                        "bg-dark-card": "#1e293b",
+                        "bg-dark-border": "#334155",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Work Sans', 'Noto Sans KR', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-link-active {
+            @apply border-b-2 border-primary-blue text-white font-bold;
+        }
+        .nav-link {
+            @apply border-b-2 border-transparent text-slate-400 hover:text-white transition-colors px-1 h-full flex items-center gap-1;
+        }
+        .zebra-row:nth-child(even) {
+            @apply bg-slate-800/30;
+        }
+    </style>
+</head>
+<body class="bg-bg-dark-main text-white min-h-screen">
+<header class="bg-bg-dark-card border-b border-bg-dark-border sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-primary-blue rounded-lg p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">account_balance_wallet</span>
+</div>
+<h1 class="text-xl font-black tracking-tight text-white">얼마썼니</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-8 h-full">
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">대시보드</span>
+</a>
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+<span class="text-sm font-medium">지출 내역</span>
+</a>
+<a class="nav-link nav-link-active" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">schedule</span>
+<span class="text-sm">고정 지출</span>
+</a>
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+<span class="text-sm font-medium">예산 설정</span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-2 p-1 pl-2 bg-slate-800 border border-slate-700 rounded-full">
+<span class="text-xs font-bold text-slate-300 hidden sm:inline">김철수 님</span>
+<div class="w-8 h-8 rounded-full bg-cover bg-center border border-slate-600" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGUF2_7F4sKdXaa6fL2VM6P-ftvDdK7KZ9nBtMQFp2ppSssyh8RVBgsUGam-mLw_JPlQS5ZdSkNHtLz5dxCVvK_987RwpAb73W0lNiTY3P_eTIyj8iCqEnma8ALeT8HG5CrTO9msMeVyjUM19Ua0Q9pieaZQyqAfjkWLnT8TFCde8zqqaK2eyNRwMyy1VuWXKPUPC79gmVGdf6aGgwnhY49infuP-8r6FMCAliMFzjY57Kxx7BTTcQ9ShnIJA_eXD528xeMUR3DHE')"></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-white">고정 지출 관리</h2>
+<p class="text-slate-400 mt-1">매달 반복되는 고정 지출을 체계적으로 관리하세요.</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary-blue hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined">add</span>
+<span>고정 지출 추가</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<div class="lg:col-span-2 bg-bg-dark-card p-8 rounded-2xl border border-bg-dark-border shadow-sm flex flex-col md:flex-row items-center gap-8">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<p class="text-slate-400 text-sm font-medium uppercase tracking-wider">이번 달 총 고정 지출</p>
+<span class="bg-blue-900/40 text-primary-blue text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Monthly</span>
+</div>
+<p class="text-5xl font-black text-white tracking-tight">2,450,000<span class="text-2xl ml-1 font-bold text-slate-400">원</span></p>
+<div class="mt-4 flex items-center gap-2 text-sm">
+<span class="flex items-center text-primary-blue font-bold">
+<span class="material-symbols-outlined text-sm mr-1">trending_down</span>
+                        5% 감소
+                    </span>
+<span class="text-slate-500">지난달 대비 12,500원 절약 중</span>
+</div>
+</div>
+<div class="w-full md:w-56 h-32 bg-slate-800/50 rounded-xl flex flex-col items-center justify-center relative overflow-hidden border border-slate-700/50">
+<div class="absolute bottom-0 left-0 w-full h-1/2 flex items-end px-4 gap-1.5 opacity-20">
+<div class="bg-primary-blue flex-1 h-[20%] rounded-t-sm"></div>
+<div class="bg-primary-blue flex-1 h-[40%] rounded-t-sm"></div>
+<div class="bg-primary-blue flex-1 h-[30%] rounded-t-sm"></div>
+<div class="bg-primary-blue flex-1 h-[60%] rounded-t-sm"></div>
+<div class="bg-primary-blue flex-1 h-[45%] rounded-t-sm"></div>
+<div class="bg-primary-blue flex-1 h-[80%] rounded-t-sm"></div>
+<div class="bg-primary-blue flex-1 h-[70%] rounded-t-sm"></div>
+</div>
+<span class="material-symbols-outlined text-primary-blue text-4xl mb-1">query_stats</span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Analytics</span>
+</div>
+</div>
+<div class="bg-slate-800 text-white p-8 rounded-2xl flex flex-col justify-between shadow-xl border border-slate-700">
+<div>
+<div class="flex items-center justify-between mb-1">
+<p class="text-slate-400 text-xs font-bold uppercase tracking-widest">다음 지출 예정</p>
+<span class="material-symbols-outlined text-primary-red">event_upcoming</span>
+</div>
+<p class="text-2xl font-black">12일 후 <span class="text-primary-red font-bold">(25일)</span></p>
+</div>
+<div class="mt-4">
+<p class="text-xs text-slate-400">최대 금액 항목: 월세</p>
+<p class="text-xl font-bold text-white">650,000원</p>
+</div>
+<div class="mt-6">
+<div class="flex justify-between text-[10px] font-bold mb-1 uppercase tracking-tighter text-slate-400">
+<span>예산 사용률</span>
+<span class="text-white">75%</span>
+</div>
+<div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-blue h-2 rounded-full w-3/4 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-bg-dark-card rounded-2xl border border-bg-dark-border shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-bg-dark-border flex flex-col sm:flex-row items-center justify-between gap-6">
+<div class="flex bg-slate-800 p-1 rounded-xl w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-2 rounded-lg text-sm font-bold bg-slate-700 text-white shadow-sm transition-all">전체</button>
+<button class="flex-1 sm:flex-none px-6 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all">카드</button>
+<button class="flex-1 sm:flex-none px-6 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all">현금</button>
+</div>
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xl">search</span>
+<input class="pl-10 pr-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm w-full text-white placeholder-slate-500 focus:ring-2 focus:ring-primary-blue/30 focus:border-primary-blue outline-none" placeholder="지출 항목 검색..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-800/50 text-slate-400 text-[11px] font-black uppercase tracking-widest border-b border-bg-dark-border">
+<th class="px-8 py-4">카테고리</th>
+<th class="px-8 py-4">항목 명칭</th>
+<th class="px-8 py-4">결제 금액</th>
+<th class="px-8 py-4">정기 결제일</th>
+<th class="px-8 py-4">결제 수단</th>
+<th class="px-8 py-4 text-center w-24">관리</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-bg-dark-border">
+<tr class="zebra-row hover:bg-slate-800/80 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-orange-900/30 text-orange-400 flex items-center justify-center border border-orange-800/50">
+<span class="material-symbols-outlined text-xl">restaurant</span>
+</div>
+<span class="text-sm font-bold text-slate-200">식비</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-bold text-white">넷플릭스 멤버십</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-black text-white tracking-tight">17,000원</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm text-slate-400 font-medium">매달 15일</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-blue-900/40 text-blue-400 rounded-lg w-max border border-blue-800/50">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+<span class="text-[11px] font-black uppercase">Card</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center justify-center gap-1">
+<button class="p-2 text-slate-500 hover:text-primary-blue hover:bg-blue-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary-red hover:bg-red-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-slate-800/80 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-900/30 text-blue-400 flex items-center justify-center border border-blue-800/50">
+<span class="material-symbols-outlined text-xl">home</span>
+</div>
+<span class="text-sm font-bold text-slate-200">주거</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-bold text-white">월세 (송파 자이)</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-black text-white tracking-tight">650,000원</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm text-slate-400 font-medium">매달 25일</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-emerald-900/40 text-emerald-400 rounded-lg w-max border border-emerald-800/50">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span class="text-[11px] font-black uppercase">Cash</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center justify-center gap-1">
+<button class="p-2 text-slate-500 hover:text-primary-blue hover:bg-blue-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary-red hover:bg-red-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-slate-800/80 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-purple-900/30 text-purple-400 flex items-center justify-center border border-purple-800/50">
+<span class="material-symbols-outlined text-xl">cell_tower</span>
+</div>
+<span class="text-sm font-bold text-slate-200">통신</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-bold text-white">인터넷 및 IPTV</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-black text-white tracking-tight">33,000원</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm text-slate-400 font-medium">매달 10일</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-blue-900/40 text-blue-400 rounded-lg w-max border border-blue-800/50">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+<span class="text-[11px] font-black uppercase">Card</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center justify-center gap-1">
+<button class="p-2 text-slate-500 hover:text-primary-blue hover:bg-blue-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary-red hover:bg-red-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-slate-800/80 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-red-900/30 text-red-400 flex items-center justify-center border border-red-800/50">
+<span class="material-symbols-outlined text-xl">health_and_safety</span>
+</div>
+<span class="text-sm font-bold text-slate-200">보험</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-bold text-white">실손 의료비 보험</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm font-black text-white tracking-tight">52,000원</span>
+</td>
+<td class="px-8 py-5">
+<span class="text-sm text-slate-400 font-medium">매달 05일</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-blue-900/40 text-blue-400 rounded-lg w-max border border-blue-800/50">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+<span class="text-[11px] font-black uppercase">Card</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center justify-center gap-1">
+<button class="p-2 text-slate-500 hover:text-primary-blue hover:bg-blue-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary-red hover:bg-red-900/40 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-5 bg-slate-800/30 text-center border-t border-bg-dark-border">
+<button class="text-xs font-black text-slate-500 hover:text-primary-blue transition-colors uppercase tracking-widest">
+                See All Fixed Expenses
+            </button>
+</div>
+</div>
+<footer class="mt-12 text-center text-slate-600 text-xs">
+<p>© 2024 얼마썼니. All rights reserved.</p>
+</footer>
+</main>
+
+</body></html>

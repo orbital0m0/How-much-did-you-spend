@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>내역 분석 - 얼마썼니</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3b82f6",
+                        "income": "#60a5fa","expense": "#f87171","emerald-accent": "#34d399","background-dark": "#0f172a",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        "sans": ["Pretendard", "Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Pretendard', 'Work Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-item-active {
+            @apply text-income border-b-2 border-income h-full flex items-center px-1;
+        }
+        .nav-item-inactive {
+            @apply text-slate-400 hover:text-slate-100 transition-colors h-full flex items-center px-1;
+        }
+    </style>
+</head>
+<body class="dark:bg-background-dark dark:text-slate-100 min-h-screen flex flex-col">
+<nav class="sticky top-0 z-50 bg-[#1e293b] border-b border-slate-800 h-16">
+<div class="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
+<div class="flex items-center gap-10 h-full">
+<div class="text-income font-bold text-2xl flex items-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+<span class="tracking-tight">얼마썼니</span>
+</div>
+<div class="hidden md:flex gap-8 text-[15px] font-bold h-full">
+<a class="nav-item-inactive" href="#">대시보드</a>
+<a class="nav-item-active" href="#">내역 분석</a>
+<a class="nav-item-inactive" href="#">고정 지출</a>
+<a class="nav-item-inactive" href="#">설정</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-800 text-slate-400 flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-700">
+<span class="text-sm font-semibold hidden sm:block">사용자님</span>
+<div class="w-9 h-9 rounded-full bg-income/10 flex items-center justify-center overflow-hidden border border-income/20">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgxn7I7_ZfaLP0ZVYshFmLmv1UbrHMhwVEI8pea8tVNVklmI-VGx1uWUv0Z2tUPIKGrua0kb7-gMPQd8qdoBMeX208INu2O-X7HmUkhmj7-7we2DzOzOccIzwnS_TxgX_vmw0pa8ZkarJzIqtBDgOqruLrw5ujGRoOnt-ghYbpC6M2ovc0tRJjflX_jEmwA_VRzQlPo8uAv5W6TR_6nm5nc93Ksi2lKOcgd6_X-9ZvtJgGspbuqJz3j4fpnq50-2pzl00u8hx7KuE"/>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto w-full px-6 py-10 flex-grow">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h1 class="text-2xl font-bold mb-1 text-white">내역 분석</h1>
+<p class="text-slate-400 text-sm">지출 패턴을 분석하여 스마트한 소비를 도와드립니다.</p>
+</div>
+<div class="flex items-center gap-2 bg-slate-800 p-1.5 rounded-xl shadow-sm border border-slate-700">
+<button class="w-9 h-9 flex items-center justify-center hover:bg-slate-700 rounded-lg transition-colors text-slate-400">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<span class="px-4 font-bold text-slate-200">2023년 10월</span>
+<button class="w-9 h-9 flex items-center justify-center hover:bg-slate-700 rounded-lg transition-colors text-slate-400">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-700 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-expense/5 -mr-8 -mt-8 rounded-full transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">지난달 대비 증가 1위</span>
+<div class="flex items-center gap-4 mt-4">
+<div class="w-12 h-12 rounded-xl bg-expense/10 flex items-center justify-center text-expense">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<h3 class="font-bold text-lg text-white">온라인 쇼핑</h3>
+<p class="text-sm text-expense font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                24.5% 증가
+                            </p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-700 flex items-baseline gap-2">
+<span class="text-2xl font-black text-white">852,400원</span>
+<span class="text-xs text-slate-500 font-medium">전월 대비 +167,000원</span>
+</div>
+</div>
+</div>
+<div class="bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-700 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-income/5 -mr-8 -mt-8 rounded-full transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">이번 달 총 지출</span>
+<div class="flex items-center gap-4 mt-4">
+<div class="w-12 h-12 rounded-xl bg-income/10 flex items-center justify-center text-income">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<h3 class="font-bold text-lg text-white">전체 소비</h3>
+<p class="text-sm text-income font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+                                3.2% 감소
+                            </p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-700 flex items-baseline gap-2">
+<span class="text-2xl font-black text-expense">2,456,000원</span>
+<span class="text-xs text-slate-500 font-medium">예산의 78% 사용</span>
+</div>
+</div>
+</div>
+<div class="bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-700">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">절약 추천 항목</span>
+<div class="flex items-center gap-4 mt-4">
+<div class="w-12 h-12 rounded-xl bg-emerald-accent/10 flex items-center justify-center text-emerald-accent">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h3 class="font-bold text-lg text-white">외식/배달</h3>
+<p class="text-sm text-emerald-accent font-bold">주말 지출 관리 필요</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-700">
+<p class="text-sm text-slate-400 leading-relaxed">
+                        배달 횟수를 주 1회로 줄이면 다음 달 <br/><span class="font-bold text-emerald-accent">약 120,000원</span>을 더 저축할 수 있어요.
+                    </p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<div class="bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-700">
+<div class="flex justify-between items-center mb-10">
+<h3 class="font-bold text-lg text-white">월별 지출 추이</h3>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-expense"></div>
+<span class="text-xs text-slate-400 font-bold">지출</span>
+</div>
+<select class="text-xs font-bold border-slate-700 rounded-lg bg-slate-700 text-slate-200 py-1.5 pl-3 pr-8 focus:ring-income">
+<option>최근 6개월</option>
+<option>최근 1년</option>
+</select>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 relative mb-2">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-6">
+<div class="border-t border-slate-700/50 w-full"></div>
+<div class="border-t border-slate-700/50 w-full"></div>
+<div class="border-t border-slate-700/50 w-full"></div>
+<div class="border-t border-slate-700/50 w-full"></div>
+</div>
+<div class="flex-1 flex flex-col items-center group relative h-full justify-end">
+<div class="w-full bg-expense/30 rounded-t-lg transition-all group-hover:bg-expense/50" style="height: 55%;"></div>
+<span class="text-xs font-medium text-slate-500 mt-3">5월</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative h-full justify-end">
+<div class="w-full bg-expense/30 rounded-t-lg transition-all group-hover:bg-expense/50" style="height: 70%;"></div>
+<span class="text-xs font-medium text-slate-500 mt-3">6월</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative h-full justify-end">
+<div class="w-full bg-expense/30 rounded-t-lg transition-all group-hover:bg-expense/50" style="height: 40%;"></div>
+<span class="text-xs font-medium text-slate-500 mt-3">7월</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative h-full justify-end">
+<div class="w-full bg-expense/30 rounded-t-lg transition-all group-hover:bg-expense/50" style="height: 80%;"></div>
+<span class="text-xs font-medium text-slate-500 mt-3">8월</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative h-full justify-end">
+<div class="w-full bg-expense/30 rounded-t-lg transition-all group-hover:bg-expense/50" style="height: 65%;"></div>
+<span class="text-xs font-medium text-slate-500 mt-3">9월</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative h-full justify-end">
+<div class="absolute -top-10 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 border border-slate-700">2,456,000원</div>
+<div class="w-full bg-expense rounded-t-lg transition-all hover:brightness-125" style="height: 60%;"></div>
+<span class="text-xs font-bold text-expense mt-3">10월</span>
+</div>
+</div>
+</div>
+<div class="bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-700">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-bold text-lg text-white">카테고리별 지출</h3>
+<button class="text-income text-sm font-bold hover:underline">상세 분석</button>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-around gap-10">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-700" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="22"></circle>
+<circle class="text-expense" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502" stroke-dashoffset="150" stroke-linecap="round" stroke-width="22"></circle>
+<circle class="text-income" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502" stroke-dashoffset="350" stroke-linecap="round" stroke-width="22"></circle>
+<circle class="text-emerald-accent" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502" stroke-dashoffset="450" stroke-linecap="round" stroke-width="22"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-[10px] text-slate-500 font-bold uppercase tracking-tight">Total Expense</span>
+<span class="text-2xl font-black text-white">245.6만</span>
+</div>
+</div>
+<div class="flex-1 space-y-4 w-full">
+<div class="flex items-center justify-between group cursor-default">
+<div class="flex items-center gap-2.5">
+<div class="w-3.5 h-3.5 rounded-sm bg-expense"></div>
+<span class="text-sm font-medium text-slate-300">온라인 쇼핑</span>
+</div>
+<span class="text-sm font-bold text-white">35%</span>
+</div>
+<div class="flex items-center justify-between group cursor-default">
+<div class="flex items-center gap-2.5">
+<div class="w-3.5 h-3.5 rounded-sm bg-income"></div>
+<span class="text-sm font-medium text-slate-300">식비/카페</span>
+</div>
+<span class="text-sm font-bold text-white">28%</span>
+</div>
+<div class="flex items-center justify-between group cursor-default">
+<div class="flex items-center gap-2.5">
+<div class="w-3.5 h-3.5 rounded-sm bg-emerald-accent"></div>
+<span class="text-sm font-medium text-slate-300">교통/차량</span>
+</div>
+<span class="text-sm font-bold text-white">15%</span>
+</div>
+<div class="flex items-center justify-between group cursor-default">
+<div class="flex items-center gap-2.5">
+<div class="w-3.5 h-3.5 rounded-sm bg-slate-600"></div>
+<span class="text-sm font-medium text-slate-500">기타</span>
+</div>
+<span class="text-sm font-bold text-slate-500">22%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-800 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
+<div class="px-8 py-5 border-b border-slate-700 flex justify-between items-center">
+<h3 class="font-bold text-lg text-white">이번 달 주요 지출 내역</h3>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-700 text-slate-400">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-900/50 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
+<tr>
+<th class="px-8 py-4">날짜</th>
+<th class="px-8 py-4">가맹점</th>
+<th class="px-8 py-4">카테고리</th>
+<th class="px-8 py-4 text-right">금액</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-700">
+<tr class="hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-5 text-sm font-medium text-slate-500">10월 24일</td>
+<td class="px-8 py-5 font-bold text-slate-200">애플 코리아</td>
+<td class="px-8 py-5">
+<span class="px-2.5 py-1 rounded-md bg-emerald-accent/10 text-emerald-accent text-xs font-bold">전자기기</span>
+</td>
+<td class="px-8 py-5 text-right font-black text-expense text-base">-1,290,000원</td>
+</tr>
+<tr class="hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-5 text-sm font-medium text-slate-500">10월 20일</td>
+<td class="px-8 py-5 font-bold text-slate-200">마켓컬리</td>
+<td class="px-8 py-5">
+<span class="px-2.5 py-1 rounded-md bg-income/10 text-income text-xs font-bold">식비</span>
+</td>
+<td class="px-8 py-5 text-right font-black text-expense text-base">-54,200원</td>
+</tr>
+<tr class="hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-5 text-sm font-medium text-slate-500">10월 18일</td>
+<td class="px-8 py-5 font-bold text-slate-200">무신사 테라스</td>
+<td class="px-8 py-5">
+<span class="px-2.5 py-1 rounded-md bg-expense/10 text-expense text-xs font-bold">쇼핑</span>
+</td>
+<td class="px-8 py-5 text-right font-black text-expense text-base">-124,000원</td>
+</tr>
+<tr class="hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-5 text-sm font-medium text-slate-500">10월 05일</td>
+<td class="px-8 py-5 font-bold text-slate-200">급여 (한국전자)</td>
+<td class="px-8 py-5">
+<span class="px-2.5 py-1 rounded-md bg-income/20 text-income text-xs font-bold">월급</span>
+</td>
+<td class="px-8 py-5 text-right font-black text-income text-base">+3,450,000원</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-5 bg-slate-900/20 border-t border-slate-700 text-center">
+<button class="text-sm font-bold text-income hover:underline flex items-center justify-center gap-1 mx-auto">
+                    전체 소비 내역 보기 <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<footer class="mt-auto pb-12 pt-12 border-t border-slate-800 text-center">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex items-center justify-center gap-2 mb-4">
+<span class="material-symbols-outlined text-slate-600">account_balance_wallet</span>
+<span class="text-slate-500 font-bold">얼마썼니</span>
+</div>
+<p class="text-[11px] text-slate-500 font-medium tracking-widest">© 2023 얼마썼니. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+
+</body></html>

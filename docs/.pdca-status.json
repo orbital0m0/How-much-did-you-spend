@@ -1,0 +1,567 @@
+{
+  "version": "2.0",
+  "lastUpdated": "2026-02-11T13:17:28.591Z",
+  "activeFeatures": [
+    "Dashboard",
+    "How-much-did-you-spend",
+    "constants",
+    "Settings",
+    "context",
+    "Layout",
+    "Analysis",
+    "FixedExpenses",
+    "Modal"
+  ],
+  "primaryFeature": "Dashboard",
+  "features": {
+    "Dashboard": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T10:51:46.280Z",
+        "lastUpdated": "2026-02-11T13:14:05.244Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Dashboard\\Calendar.tsx"
+    },
+    "How-much-did-you-spend": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T10:54:32.073Z",
+        "lastUpdated": "2026-02-11T13:13:10.908Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\hooks\\useNotifications.ts"
+    },
+    "constants": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:11:46.171Z",
+        "lastUpdated": "2026-02-11T13:11:46.171Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\constants\\categories.ts"
+    },
+    "Settings": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:12:05.426Z",
+        "lastUpdated": "2026-02-11T13:17:00.700Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Settings\\ThemeToggle.tsx"
+    },
+    "context": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:12:20.975Z",
+        "lastUpdated": "2026-02-11T13:12:20.975Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\context\\SettingsContext.tsx"
+    },
+    "Layout": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:14:10.509Z",
+        "lastUpdated": "2026-02-11T13:14:31.756Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Layout\\Header.tsx"
+    },
+    "Analysis": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:14:36.375Z",
+        "lastUpdated": "2026-02-11T13:17:28.591Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Analysis\\CategoryPieChart.tsx"
+    },
+    "FixedExpenses": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:15:33.978Z",
+        "lastUpdated": "2026-02-11T13:16:55.492Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\FixedExpenses\\ExpensesSummary.tsx"
+    },
+    "Modal": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-11T13:16:18.595Z",
+        "lastUpdated": "2026-02-11T13:16:26.613Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Modal\\CategoryDetailModal.tsx"
+    }
+  },
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Dynamic",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-02-11T10:46:12.251Z",
+    "onboardingCompleted": false,
+    "lastActivity": "2026-02-11T13:17:28.591Z"
+  },
+  "history": [
+    {
+      "timestamp": "2026-02-11T10:51:46.280Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:54:20.162Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:54:32.073Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:54:41.534Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:54:55.107Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:55:05.945Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:55:15.727Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:55:21.649Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:55:27.652Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T10:55:47.013Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:11:46.171Z",
+      "feature": "constants",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:11:51.179Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:11:55.669Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:12:05.426Z",
+      "feature": "Settings",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:12:20.975Z",
+      "feature": "context",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:12:30.183Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:12:36.508Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:12:43.981Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:12:58.340Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:03.381Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:06.900Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:10.908Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:15.786Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:20.476Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:24.472Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:29.278Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:33.767Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:37.147Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:43.649Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:48.284Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:52.109Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:13:56.966Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:01.614Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:05.244Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:10.509Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:14.832Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:18.597Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:22.946Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:28.050Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:31.756Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:36.375Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:41.084Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:45.161Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:50.186Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:54.739Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:14:59.008Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:06.341Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:10.859Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:14.874Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:20.148Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:24.429Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:28.541Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:33.978Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:39.254Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:43.566Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:48.378Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:53.206Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:15:57.051Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:03.009Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:08.057Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:11.598Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:18.595Z",
+      "feature": "Modal",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:22.868Z",
+      "feature": "Modal",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:26.613Z",
+      "feature": "Modal",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:16:55.492Z",
+      "feature": "FixedExpenses",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:17:00.700Z",
+      "feature": "Settings",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:17:05.646Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:17:10.175Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:17:14.715Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-11T13:17:28.591Z",
+      "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    }
+  ]
+}
