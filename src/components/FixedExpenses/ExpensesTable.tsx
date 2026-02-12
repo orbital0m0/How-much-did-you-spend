@@ -21,13 +21,15 @@ export default function ExpensesTable({ expenses, onEdit }: ExpensesTableProps) 
 
   const PAGE_SIZE = 5;
 
-  const filteredExpenses = expenses.filter((expense) => {
-    const matchesFilter = filter === 'all' || expense.paymentMethod === filter;
-    const matchesSearch =
-      expense.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      expense.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
+  const filteredExpenses = expenses
+    .filter((expense) => {
+      const matchesFilter = filter === 'all' || expense.paymentMethod === filter;
+      const matchesSearch =
+        expense.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        expense.category.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesFilter && matchesSearch;
+    })
+    .sort((a, b) => a.paymentDay - b.paymentDay);
 
   const visibleExpenses = showAll ? filteredExpenses : filteredExpenses.slice(0, PAGE_SIZE);
   const hasMore = filteredExpenses.length > PAGE_SIZE;

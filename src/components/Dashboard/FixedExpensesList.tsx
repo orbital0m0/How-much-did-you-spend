@@ -28,7 +28,7 @@ export default function FixedExpensesList({ expenses, onAddClick }: FixedExpense
         </p>
       ) : (
         <div className="space-y-3">
-          {expenses.slice(0, 5).map((expense) => {
+          {[...expenses].sort((a, b) => a.paymentDay - b.paymentDay).slice(0, 5).map((expense) => {
             const categoryInfo = getCategoryInfo(expense.category, 'expense');
             const Icon = categoryInfo.icon;
             return (
