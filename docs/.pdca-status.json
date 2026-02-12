@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-02-11T13:17:28.591Z",
+  "lastUpdated": "2026-02-12T11:27:53.688Z",
   "activeFeatures": [
     "Dashboard",
     "How-much-did-you-spend",
@@ -10,7 +10,9 @@
     "Layout",
     "Analysis",
     "FixedExpenses",
-    "Modal"
+    "Modal",
+    "Auth",
+    "cloud-sync-auth"
   ],
   "primaryFeature": "Dashboard",
   "features": {
@@ -36,9 +38,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-11T10:54:32.073Z",
-        "lastUpdated": "2026-02-11T13:13:10.908Z"
+        "lastUpdated": "2026-02-12T11:27:53.688Z"
       },
-      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\hooks\\useNotifications.ts"
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\main.tsx"
     },
     "constants": {
       "phase": "do",
@@ -75,9 +77,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-11T13:12:20.975Z",
-        "lastUpdated": "2026-02-11T13:12:20.975Z"
+        "lastUpdated": "2026-02-12T10:40:51.346Z"
       },
-      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\context\\SettingsContext.tsx"
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\context\\AuthContext.tsx"
     },
     "Layout": {
       "phase": "do",
@@ -88,9 +90,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-11T13:14:10.509Z",
-        "lastUpdated": "2026-02-11T13:14:31.756Z"
+        "lastUpdated": "2026-02-12T11:08:38.686Z"
       },
-      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Layout\\Header.tsx"
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Layout\\Layout.tsx"
     },
     "Analysis": {
       "phase": "do",
@@ -127,9 +129,36 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-11T13:16:18.595Z",
-        "lastUpdated": "2026-02-11T13:16:26.613Z"
+        "lastUpdated": "2026-02-12T11:18:25.064Z"
       },
-      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Modal\\CategoryDetailModal.tsx"
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Modal\\TransactionModal.tsx"
+    },
+    "Auth": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-12T01:42:49.739Z",
+        "lastUpdated": "2026-02-12T01:44:50.211Z"
+      },
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Auth\\MigrationModal.tsx"
+    },
+    "cloud-sync-auth": {
+      "phase": "act",
+      "phaseNumber": 5,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-12T01:51:35.421Z",
+        "lastUpdated": "2026-02-12T01:51:35.421Z"
+      },
+      "previousPhase": "check",
+      "autoAdvanced": true
     }
   },
   "pipeline": {
@@ -140,7 +169,7 @@
   "session": {
     "startedAt": "2026-02-11T10:46:12.251Z",
     "onboardingCompleted": false,
-    "lastActivity": "2026-02-11T13:17:28.591Z"
+    "lastActivity": "2026-02-12T11:27:53.688Z"
   },
   "history": [
     {
@@ -560,6 +589,240 @@
     {
       "timestamp": "2026-02-11T13:17:28.591Z",
       "feature": "Analysis",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:42:08.286Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:42:13.962Z",
+      "feature": "context",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:42:49.470Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:42:49.739Z",
+      "feature": "Auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:42:55.815Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:42:57.999Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:43:12.240Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:43:20.398Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:43:28.793Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:43:36.720Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:43:44.632Z",
+      "feature": "context",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:43:54.249Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:44:00.917Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:44:12.021Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:44:18.550Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:44:34.089Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:44:50.211Z",
+      "feature": "Auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:45:00.820Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T01:51:35.421Z",
+      "feature": "cloud-sync-auth",
+      "phase": "act",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T10:40:46.587Z",
+      "feature": "context",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T10:40:51.346Z",
+      "feature": "context",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T10:40:55.261Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T10:41:03.373Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:08:10.375Z",
+      "feature": "Modal",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:08:16.082Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:08:22.608Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:08:28.739Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:08:33.639Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:08:38.686Z",
+      "feature": "Layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:18:03.941Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:18:10.926Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:18:19.717Z",
+      "feature": "Modal",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:18:25.064Z",
+      "feature": "Modal",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:23:11.062Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:23:25.060Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:23:36.875Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:27:11.158Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:27:41.061Z",
+      "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:27:53.688Z",
+      "feature": "How-much-did-you-spend",
       "phase": "do",
       "action": "updated"
     }

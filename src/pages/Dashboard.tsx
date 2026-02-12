@@ -14,7 +14,7 @@ import { subMonths } from 'date-fns';
 import { Transaction, SavingsGoal } from '../types';
 
 export default function Dashboard() {
-  const { transactions, deleteTransaction } = useTransactions();
+  const { transactions, deleteTransaction, updateTransaction } = useTransactions();
   const { fixedExpenses } = useFixedExpenses();
   const { savingsGoals } = useSavingsGoals();
 
@@ -84,6 +84,7 @@ export default function Dashboard() {
       {editingTransaction && (
         <TransactionModal
           transaction={editingTransaction}
+          onSave={(data) => updateTransaction(editingTransaction.id, data)}
           onClose={() => setEditingTransaction(undefined)}
         />
       )}

@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { X, Calendar, CreditCard, Banknote } from 'lucide-react';
 import { Transaction } from '../../types';
-import { useTransactions } from '../../hooks/useTransactions';
 import { expenseCategories, incomeCategories } from '../../constants/categories';
 import { format } from 'date-fns';
 
 interface TransactionModalProps {
   onClose: () => void;
+  onSave: (data: Omit<Transaction, 'id'>) => void;
   transaction?: Transaction;
 }
 
-export default function TransactionModal({ onClose, transaction }: TransactionModalProps) {
-  const { addTransaction, updateTransaction } = useTransactions();
+export default function TransactionModal({ onClose, onSave, transaction }: TransactionModalProps) {
   const isEditing = !!transaction;
 
   const [type, setType] = useState<'income' | 'expense'>(transaction?.type || 'expense');
@@ -21,7 +20,6 @@ export default function TransactionModal({ onClose, transaction }: TransactionMo
   const [description, setDescription] = useState(transaction?.description || '');
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'cash'>(transaction?.paymentMethod || 'card');
   const [installment, setInstallment] = useState(transaction?.installment || 1);
-
   const categories = type === 'income' ? incomeCategories : expenseCategories;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -29,7 +27,7 @@ export default function TransactionModal({ onClose, transaction }: TransactionMo
 
     if (!amount || !category) return;
 
-    const transactionData = {
+    onSave({
       type,
       date,
       amount: parseInt(amount, 10),
@@ -37,14 +35,7 @@ export default function TransactionModal({ onClose, transaction }: TransactionMo
       description,
       paymentMethod,
       ...(type === 'expense' && paymentMethod === 'card' && installment > 1 ? { installment } : {}),
-    };
-
-    if (isEditing && transaction) {
-      updateTransaction(transaction.id, transactionData);
-    } else {
-      addTransaction(transactionData);
-    }
-
+    });
     onClose();
   };
 

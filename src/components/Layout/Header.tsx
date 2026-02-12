@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bell, Sun, Moon, Plus, User, X, Pin } from 'lucide-react';
+import { Search, Bell, Sun, Moon, Plus, User, X, Pin, LogOut, Settings } from 'lucide-react';
 import { useThemeContext } from '../../context/ThemeContext';
 import { useTransactions } from '../../hooks/useTransactions';
 import { useFixedExpenses } from '../../hooks/useFixedExpenses';
 import { useNotifications } from '../../hooks/useNotifications';
+import { useAuth } from '../../context/AuthContext';
+import { useProfile } from '../../hooks/useProfile';
 import { getCategoryInfo } from '../../constants/categories';
 import { formatShortDate } from '../../utils/format';
 import { useSettingsContext } from '../../context/SettingsContext';
@@ -35,8 +37,12 @@ export default function Header({ onAddTransaction, onEditTransaction }: HeaderPr
   const { theme, toggleTheme } = useThemeContext();
   const { transactions } = useTransactions();
   const { fixedExpenses } = useFixedExpenses();
+  const { signOut } = useAuth();
+  const { profile } = useProfile();
 
   const { notifications, unreadCount, markAsRead, markAllAsRead, isRead } = useNotifications();
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
@@ -113,6 +119,9 @@ export default function Header({ onAddTransaction, onEditTransaction }: HeaderPr
         dropdownRef.current && !dropdownRef.current.contains(target)
       ) {
         setIsFocused(false);
+      }
+      if (userMenuRef.current && !userMenuRef.current.contains(target)) {
+        setIsUserMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClick);
@@ -260,15 +269,37 @@ export default function Header({ onAddTransaction, onEditTransaction }: HeaderPr
           isRead={isRead}
         />
 
-        <button
-          onClick={() => navigate('/settings')}
-          className="flex items-center gap-3 pl-3 border-l border-gray-200 dark:border-gray-600 hover:opacity-80 transition-opacity cursor-pointer"
-        >
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-200">사용자님</span>
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
-            <User className="w-5 h-5 text-white" />
-          </div>
-        </button>
+        <div className="relative pl-3 border-l border-gray-200 dark:border-gray-600" ref={userMenuRef}>
+          <button
+            onClick={() => setIsUserMenuOpen(prev => !prev)}
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
+          >
+            <span className="text-sm font-medium text-gray-700 dark:text-gray-200">{profile.name}님</span>
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+              <User className="w-5 h-5 text-white" />
+            </div>
+          </button>
+
+          {isUserMenuOpen && (
+            <div className="absolute right-0 top-full mt-2 w-44 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
+              <button
+                onClick={() => { navigate('/settings'); setIsUserMenuOpen(false); }}
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              >
+                <Settings className="w-4 h-4" />
+                설정
+              </button>
+              <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
+              <button
+                onClick={async () => { await signOut(); setIsUserMenuOpen(false); }}
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+                로그아웃
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
