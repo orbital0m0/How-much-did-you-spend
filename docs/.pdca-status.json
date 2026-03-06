@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-02-12T11:27:53.688Z",
+  "lastUpdated": "2026-02-12T11:40:06.255Z",
   "activeFeatures": [
     "Dashboard",
     "How-much-did-you-spend",
@@ -25,9 +25,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-11T10:51:46.280Z",
-        "lastUpdated": "2026-02-11T13:14:05.244Z"
+        "lastUpdated": "2026-02-12T11:39:48.172Z"
       },
-      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Dashboard\\Calendar.tsx"
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\Dashboard\\FixedExpensesList.tsx"
     },
     "How-much-did-you-spend": {
       "phase": "do",
@@ -116,9 +116,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-11T13:15:33.978Z",
-        "lastUpdated": "2026-02-11T13:16:55.492Z"
+        "lastUpdated": "2026-02-12T11:40:06.255Z"
       },
-      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\FixedExpenses\\ExpensesSummary.tsx"
+      "lastFile": "D:\\workspace\\How-much-did-you-spend\\src\\components\\FixedExpenses\\ExpensesTable.tsx"
     },
     "Modal": {
       "phase": "do",
@@ -169,7 +169,7 @@
   "session": {
     "startedAt": "2026-02-11T10:46:12.251Z",
     "onboardingCompleted": false,
-    "lastActivity": "2026-02-12T11:27:53.688Z"
+    "lastActivity": "2026-02-12T11:40:06.255Z"
   },
   "history": [
     {
@@ -823,6 +823,18 @@
     {
       "timestamp": "2026-02-12T11:27:53.688Z",
       "feature": "How-much-did-you-spend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:39:48.172Z",
+      "feature": "Dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-12T11:40:06.255Z",
+      "feature": "FixedExpenses",
       "phase": "do",
       "action": "updated"
     }
